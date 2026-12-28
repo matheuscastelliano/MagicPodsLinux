@@ -19,6 +19,13 @@ QQC2.ApplicationWindow {
 
     property alias currentIndex: swipeView.currentIndex
 
+    // Paint the window background explicitly. On Linux (e.g. GNOME Wayland) the
+    // FluentWinUI3 window clear color can stay light while the palette switches to
+    // dark, leaving light text on a white background in dark mode.
+    background: Rectangle {
+        color: root.palette.window
+    }
+
     onClosing: (event) => {
         event.accepted = false;
         root.visible = false;
